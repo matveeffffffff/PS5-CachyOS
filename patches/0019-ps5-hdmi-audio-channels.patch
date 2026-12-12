@@ -1,0 +1,23 @@
+From: matveeffffffff <matveeffffffff@https://github.com>
+Subject: [PATCH] ps5: hdmi: add hdmi.audio_channels module parameter
+
+Port audio_channels parameter from VivaLaVent/ps5-bazzite-deck to allow
+overriding the channel count configured on the FLAVA3 HDMI bridge.
+
+--- a/drivers/ps5/hdmi.c
++++ b/drivers/ps5/hdmi.c
+@@ -2537,8 +2537,14 @@
+ }
+ EXPORT_SYMBOL(sceHdmiDeviceSetVideoMute);
+ 
++static unsigned int audio_channels = 2;
++module_param(audio_channels, uint, 0644);
++MODULE_PARM_DESC(audio_channels, "PS5: audio channels the HDMI chip is set up for (default 2; 0 = max EDID)");
++
+ void sceHdmiSetAudioConfig(int channels)
+ {
++	if (audio_channels >= 2 && audio_channels <= 8)
++		channels = audio_channels;
+ 	if (hdmi_ic_type == HDMI_IC_TYPE_FLAVA3) {
+ 		sceHdmiSetAudioConfigFlava3(channels);
+ 	} else {
