@@ -2,7 +2,6 @@
 
 > [!NOTE]
 > **This is `matveeffffffff`'s fork of MastaG/PS5-CachyOS** (built on abrocoma/PS5-CachyOS). It keeps MastaG's full `7.3.5-pc8fe-bc2` btrfs/ROCm/Gaming Mode setup and adds a patched kernel (`patches/0019-ps5-hdmi-audio-channels.patch`) + one-click PipeWire setup (`audio-fix/`) to eliminate PS5 `FLAVA3` HDMI/eARC cold-start silence, track-switching dropouts, pause stuttering, and restore OS/player volume control. See **[audio-fix/README.md](audio-fix/README.md)**.
-> upstream's image on **btrfs** (CachyOS subvolume layout, snapper), with the GFX1013 compute kernel
 > `7.3.5-pc8fe-bc2`, the BC-250 Mesa, swap file + zswap, a smoother fan curve, boost as an opt-in, the
 > emulator repo (nothing installed), Gaming Mode on every boot and an installer for the internal M.2.
 > What exactly differs: [image/README.md](image/README.md). Tested on a **PS5 Fat** (firmware 12.40).
@@ -204,6 +203,9 @@ The image is on btrfs with **snapper**: every `pacman` run (also the updater's p
 - **Space:** `sudo compsize /` shows how much zstd compression saves.
 
 ## 6. Display, FreeSync and HDR
+
+> [!TIP]
+> **LG OLED TVs (e.g. LG C4) & 1440p @ 120 Hz:** TVs that do not advertise `2560x1440` in their standard EDID list require a small optional kernel adjustment in `drivers/ps5/hdmi.c`. See **[audio-fix/README.md#4-optional-unlocking-native-2k-2560x1440--120-hz-on-lg-oled-tvs](audio-fix/README.md#4-optional-unlocking-native-2k-2560x1440--120-hz-on-lg-oled-tvs)** for the exact lines to patch when building from source.
 
 | Mode | Status |
 |---|---|
