@@ -1,0 +1,13 @@
+[Unit]
+Description=Restore factory Sony fan curve on shutdown/reboot
+DefaultDependencies=no
+Before=shutdown.target reboot.target halt.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/true
+ExecStop=/bin/sh -c 'for h in /sys/class/hwmon/hwmon*; do if [ "$(cat "$h/name" 2>/dev/null)" = "ps5_fan" ] && [ -d /etc/ps5-fan-sony ]; then for pass in 1 2 3 4; do for i in 8 7 6 5 4 3 2 1; do cat "/etc/ps5-fan-sony/pwm1_auto_point${i}_temp" > "$h/pwm1_auto_point${i}_temp" 2>/dev/null; done; for i in 1 2 3 4 5 6 7 8; do cat "/etc/ps5-fan-sony/pwm1_auto_point${i}_pwm" > "$h/pwm1_auto_point${i}_pwm" 2>/dev/null; done; done; fi; done'
+
+[Install]
+WantedBy=multi-user.target

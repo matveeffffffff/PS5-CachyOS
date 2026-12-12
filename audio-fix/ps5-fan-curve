@@ -1,0 +1,23 @@
+#!/bin/sh
+# 1. Гибридная кривая: прохладный рабочий стол (45-58°C) + тихие игры от abrocoma (65-88°C)
+TEMPS="45 50 58 65 70 75 80 88"
+PWMS="18 24 30 31 48 67 120 255"
+for h in /sys/class/hwmon/hwmon*; do
+        [ "$(cat $h/name 2>/dev/null)" = ps5_fan ] && H=$h
+done
+if [ -n "$H" ]; then
+        for pass in 1 2 3 4; do
+                i=8; for t in $(echo $TEMPS | tr ' ' '\n' | tac); do
+                        echo $((t * 1000)) > $H/pwm1_auto_point${i}_temp 2>/dev/null; i=$((i - 1)); done
+                i=1; for p in $PWMS; do
+                        echo $p > $H/pwm1_auto_point${i}_pwm 2>/dev/null; i=$((i + 1)); done
+        done
+fi
+
+# 2. Ограничение максимальной частоты GPU до 1800 МГц
+if [ -d /sys/class/devfreq/ps5-gpufreq ]; then
+        echo 1800000000 > /sys/class/devfreq/ps5-gpufreq/max_freq 2>/dev/null
+elif [ -e /sys/class/drm/card0/device/pp_od_clk_voltage ]; then
+        echo "s 1 1800" > /sys/class/drm/card0/device/pp_od_clk_voltage 2>/dev/null
+        echo "c" > /sys/class/drm/card0/device/pp_od_clk_voltage 2>/dev/null
+fi

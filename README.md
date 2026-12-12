@@ -1,7 +1,7 @@
 # CachyOS on PS5
 
 > [!NOTE]
-> **This is `matveeffffffff`'s fork of MastaG/PS5-CachyOS** (built on abrocoma/PS5-CachyOS). It keeps MastaG's full `7.3.5-pc8fe-bc2` btrfs/ROCm/Gaming Mode setup and adds a patched kernel (`patches/0019-ps5-hdmi-audio-channels.patch`) + one-click PipeWire setup (`audio-fix/`) to eliminate PS5 `FLAVA3` HDMI/eARC cold-start silence, track-switching dropouts, pause stuttering, and restore OS/player volume control. See **[audio-fix/README.md](audio-fix/README.md)**.
+> **This is `matveeffffffff`'s fork of MastaG/PS5-CachyOS** (built on abrocoma/PS5-CachyOS). It keeps MastaG's full `7.3.5-pc8fe-bc2` btrfs/ROCm/Gaming Mode setup and adds a patched kernel (`patches/0019-ps5-hdmi-audio-channels.patch`) + one-click PipeWire setup (`audio-fix/`) to eliminate PS5 `FLAVA3` HDMI/eARC cold-start silence, track-switching dropouts, pause stuttering, and restore OS/player volume control, plus a quiet hybrid fan curve (`45–88 °C`) with an **1800 MHz GPU clock cap** (`audio-fix/ps5-fan-curve`). See **[audio-fix/README.md](audio-fix/README.md)**.
 
 ### Quick Setup & Switch Existing Install to This Fork
 
