@@ -2,6 +2,17 @@
 
 > [!NOTE]
 > **This is `matveeffffffff`'s fork of MastaG/PS5-CachyOS** (built on abrocoma/PS5-CachyOS). It keeps MastaG's full `7.3.5-pc8fe-bc2` btrfs/ROCm/Gaming Mode setup and adds a patched kernel (`patches/0019-ps5-hdmi-audio-channels.patch`) + one-click PipeWire setup (`audio-fix/`) to eliminate PS5 `FLAVA3` HDMI/eARC cold-start silence, track-switching dropouts, pause stuttering, and restore OS/player volume control. See **[audio-fix/README.md](audio-fix/README.md)**.
+
+### Quick Setup & Switch Existing Install to This Fork
+
+If you are already running MastaG's `PS5-CachyOS` image and want to install the patched HDMI audio kernel, apply the PipeWire PCM-only fix, and point the desktop **Update PS5 CachyOS** icon to this fork:
+
+```bash
+git clone https://github.com ~/PS5-CachyOS
+cd ~/PS5-CachyOS/audio-fix && ./install-audio-fix.sh
+sed -i 's|MastaG/PS5-CachyOS|matveeffffffff/PS5-CachyOS|g' ~/.local/bin/ps5-update ~/.local/bin/ps5-update-check
+```
+*(Download and extract `ps5-kernel-7.3.5-pc8fe-bc2-audio.tar.zst` from **[Releases](https://github.com)** to `/` before rebooting).*
 > `7.3.5-pc8fe-bc2`, the BC-250 Mesa, swap file + zswap, a smoother fan curve, boost as an opt-in, the
 > emulator repo (nothing installed), Gaming Mode on every boot and an installer for the internal M.2.
 > What exactly differs: [image/README.md](image/README.md). Tested on a **PS5 Fat** (firmware 12.40).
