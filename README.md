@@ -13,9 +13,6 @@ cd ~/PS5-CachyOS/audio-fix && ./install-audio-fix.sh
 sed -i 's|MastaG/PS5-CachyOS|matveeffffffff/PS5-CachyOS|g' ~/.local/bin/ps5-update ~/.local/bin/ps5-update-check
 ```
 *(Download and extract `ps5-kernel-7.3.5-pc8fe-bc2-audio.tar.zst` from **[Releases](https://github.com)** to `/` before rebooting).*
-> `7.3.5-pc8fe-bc2`, the BC-250 Mesa, swap file + zswap, a smoother fan curve, boost as an opt-in, the
-> emulator repo (nothing installed), Gaming Mode on every boot and an installer for the internal M.2.
-> What exactly differs: [image/README.md](image/README.md). Tested on a **PS5 Fat** (firmware 12.40).
 
 **Run a full Linux desktop and Steam on a jailbroken PS5.** Flash a ready-made image to a USB SSD, boot it, play.
 
