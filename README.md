@@ -16,7 +16,7 @@ sed -i 's|MastaG/PS5-CachyOS|matveeffffffff/PS5-CachyOS|g' ~/.local/bin/ps5-upda
 
 **Run a full Linux desktop and Steam on a jailbroken PS5.** Flash a ready-made image to a USB SSD, boot it, play.
 
-![Firmware 13.60](https://img.shields.io/badge/PS5_firmware-13.60-0070d1)
+![Firmware 12.40](https://img.shields.io/badge/PS5_firmware-12.40-0070d1)
 ![Kernel 7.3.5](https://img.shields.io/badge/kernel-7.3.5-333)
 ![KDE Plasma 6.8](https://img.shields.io/badge/KDE_Plasma-6.8-1d99f3)
 ![Wayland](https://img.shields.io/badge/Wayland-yes-2ea44f)
