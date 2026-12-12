@@ -8,11 +8,11 @@
 If you are already running MastaG's `PS5-CachyOS` image and want to install the patched HDMI audio kernel, apply the PipeWire PCM-only fix, and point the desktop **Update PS5 CachyOS** icon to this fork:
 
 ```bash
-git clone https://github.commatveeffffffff/PS5-CachyOS.git ~/PS5-CachyOS
+git clone https://github.com/matveeffffffff/PS5-CachyOS.git ~/PS5-CachyOS
 cd ~/PS5-CachyOS/audio-fix && ./install-audio-fix.sh
 sed -i 's|MastaG/PS5-CachyOS|matveeffffffff/PS5-CachyOS|g' ~/.local/bin/ps5-update ~/.local/bin/ps5-update-check
 ```
-*(Download and extract `ps5-kernel-7.3.5-pc8fe-bc2-audio.tar.zst` from **[Releases](https://github.commatveeffffffff/PS5-CachyOS/releases)** to `/` before rebooting).*
+*(Download and extract `ps5-kernel-7.3.5-pc8fe-bc2-audio.tar.zst` from **[Releases](https://github.com/matveeffffffff/PS5-CachyOS/releases)** to `/` before rebooting).*
 
 **Run a full Linux desktop and Steam on a jailbroken PS5.** Flash a ready-made image to a USB SSD, boot it, play.
 
