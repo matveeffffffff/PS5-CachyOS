@@ -1,9 +1,9 @@
 #!/bin/sh
 # PS5 CachyOS: install the newest kernel from the PS5-CachyOS repo (kernel/) without reflashing.
 #
-# Update:    curl -fsSL https://raw.githubusercontent.com/MastaG/PS5-CachyOS/main/scripts/update-kernel.sh | sudo sh
-# Roll back: curl -fsSL https://raw.githubusercontent.com/MastaG/PS5-CachyOS/main/scripts/update-kernel.sh | sudo sh -s -- --rollback
-# Headers:   curl -fsSL https://raw.githubusercontent.com/MastaG/PS5-CachyOS/main/scripts/update-kernel.sh | sudo sh -s -- --headers
+# Update:    curl -fsSL https://raw.githubusercontent.com/matveeffffffff/PS5-CachyOS/main/scripts/update-kernel.sh | sudo sh
+# Roll back: curl -fsSL https://raw.githubusercontent.com/matveeffffffff/PS5-CachyOS/main/scripts/update-kernel.sh | sudo sh -s -- --rollback
+# Headers:   curl -fsSL https://raw.githubusercontent.com/matveeffffffff/PS5-CachyOS/main/scripts/update-kernel.sh | sudo sh -s -- --headers
 #            (kernel headers for DKMS drivers such as xone; installed again with every later kernel update)
 #
 # Installs the kernel (bzImage), its modules (incl. the Wi-Fi driver) and builds a
@@ -15,11 +15,11 @@ set -eu
 
 KVER=7.3.5-pc8fe-bc2
 KDATE="26 Nov 2026"   # release date, shown by the updater
-PKG=ps5-kernel-$KVER.tar.zst
-URL=${PS5_KERNEL_URL:-https://raw.githubusercontent.com/MastaG/PS5-CachyOS/main/kernel}
+PKG=ps5-kernel-$KVER-audio.tar.zst
+URL=${PS5_KERNEL_URL:-https://github.com}
 BOOT=${PS5_BOOT:-/boot/efi}
 HDR_PKG=ps5-kernel-headers-$KVER.tar.zst
-HDR_URL=${PS5_HEADERS_URL:-https://github.com/MastaG/PS5-CachyOS/releases/download/kernel-7.3.5-pc8fe-bc2}   # release that has the headers for $KVER
+HDR_URL=${PS5_HEADERS_URL:-https://github.com/matveeffffffff/PS5-CachyOS/releases/download/kernel-7.3.5-pc8fe-bc2}   # release that has the headers for $KVER
 # Headers: asked for, or installed before (then every kernel update brings new ones).
 WANT_HDR=0
 case " $* " in *" --headers "*) WANT_HDR=1 ;; esac
@@ -67,7 +67,7 @@ done
 # Replace the old zz-update-boot hook with the safe one (see scripts/files/zz-update-boot).
 # Only on installs that have the hook; the old one is kept outside postinst.d.
 HOOK=/etc/kernel/postinst.d/zz-update-boot
-FILES=${PS5_FILES_URL:-https://raw.githubusercontent.com/MastaG/PS5-CachyOS/main/scripts/files}
+FILES=${PS5_FILES_URL:-https://raw.githubusercontent.com/matveeffffffff/PS5-CachyOS/main/scripts/files}
 if [ -f "$HOOK" ] && ! grep -q 'Safe by design' "$HOOK"; then
 	if curl -fsSL --max-time 30 -o "$HOOK.new" "$FILES/zz-update-boot" && grep -q 'Safe by design' "$HOOK.new"; then
 		cp "$HOOK" /etc/kernel/zz-update-boot.bak
@@ -216,7 +216,7 @@ echo
 echo "Done: kernel $KVER installed. Restart the PS5 and boot Linux as usual."
 echo "After the restart, 'uname -r' should say $KVER."
 echo "If anything is wrong, roll back with:"
-echo "  curl -fsSL https://raw.githubusercontent.com/MastaG/PS5-CachyOS/main/scripts/update-kernel.sh | sudo sh -s -- --rollback"
+echo "  curl -fsSL https://raw.githubusercontent.com/matveeffffffff/PS5-CachyOS/main/scripts/update-kernel.sh | sudo sh -s -- --rollback"
 if ! grep -q 'hdmi.vrr=1' "$BOOT/cmdline.txt"; then
 	echo
 	echo "Tip: for FreeSync and 1080p 144 Hz, add ' hdmi.vrr=1 hdmi.extended_tmds=1' to the end of"
