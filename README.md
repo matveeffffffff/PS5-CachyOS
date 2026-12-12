@@ -1,7 +1,7 @@
 # CachyOS on PS5
 
 > [!NOTE]
-> **This is MastaG's fork of [abrocoma/PS5-CachyOS](https://github.com/abrocoma/PS5-CachyOS).** Its image is
+> **This is `matveeffffffff`'s fork of MastaG/PS5-CachyOS** (built on abrocoma/PS5-CachyOS). It keeps MastaG's full `7.3.5-pc8fe-bc2` btrfs/ROCm/Gaming Mode setup and adds a patched kernel (`patches/0019-ps5-hdmi-audio-channels.patch`) + one-click PipeWire setup (`audio-fix/`) to eliminate PS5 `FLAVA3` HDMI/eARC cold-start silence, track-switching dropouts, pause stuttering, and restore OS/player volume control. See **[audio-fix/README.md](audio-fix/README.md)**.
 > upstream's image on **btrfs** (CachyOS subvolume layout, snapper), with the GFX1013 compute kernel
 > `7.3.5-pc8fe-bc2`, the BC-250 Mesa, swap file + zswap, a smoother fan curve, boost as an opt-in, the
 > emulator repo (nothing installed), Gaming Mode on every boot and an installer for the internal M.2.
@@ -47,7 +47,7 @@ Everything upstream's image has is still in this one (Gaming Mode, HDR, FreeSync
 | | Upstream ([abrocoma/PS5-CachyOS](https://github.com/abrocoma/PS5-CachyOS)) | This fork |
 |---|---|---|
 | **File system** | ext4 | **btrfs** with CachyOS's subvolumes (`@`, `@home`, `@root`, `@srv`, `@cache`, `@log`, `@tmp`), zstd compression, **snapper** snapshots before and after every pacman run, btrfs Assistant |
-| **Kernel** | 7.3.5-pc8fe3 | **7.3.5-pc8fe-bc2**: upstream's kernel (1440p above 60 Hz on the Slim, CPU frequency driver: `patches/0017`, `0018`) plus the GFX1013 **amdgpu/KFD fixes** of linux-cachyos-bc250 (`patches/0008`-`0016`), which make GPU compute reliable: [KytyPS5-Native](#8-emulators) and [AI/LLM work](#9-ai-and-gpu-compute) (llama.cpp, ComfyUI, ROCm). The image has it. |
+| **Kernel** | `7.3.5-pc8fe3` | **`7.3.5-pc8fe-bc2` + `0019` audio patch**: adds `hdmi.audio_channels=2` ([audio-fix/README.md](audio-fix/README.md)) on top of MastaG's GFX1013/KFD compute kernel |
 | **Kernel command line** | | the BC-250's compute settings (`ttm.pages_limit`, `amdgpu.sched_policy=2`, `cwsr_enable=0`, `vm_update_mode=0`, `bc250_gfx_eop_events=2`) and zswap |
 | **Mesa** | Arch's | the BC-250 Mesa from `[bc250-cachyos]`: built for Zen 2, GFX1013 compute queue fix, FSR 4 support. Mesh shaders (DirectMesh) stay off on the PS5: they hang the PS5 Pro's GPU in Vulkan CTS |
 | **Swap** | zram | a swap file in its own subvolume (32 GB on a 128 GB+ drive) with zswap in front |
