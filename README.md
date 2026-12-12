@@ -5,7 +5,7 @@
 > upstream's image on **btrfs** (CachyOS subvolume layout, snapper), with the GFX1013 compute kernel
 > `7.3.5-pc8fe-bc2`, the BC-250 Mesa, swap file + zswap, a smoother fan curve, boost as an opt-in, the
 > emulator repo (nothing installed), Gaming Mode on every boot and an installer for the internal M.2.
-> What exactly differs: [image/README.md](image/README.md). Tested on a **PS5 Pro** (firmware 11.60).
+> What exactly differs: [image/README.md](image/README.md). Tested on a **PS5 Fat** (firmware 12.40).
 
 **Run a full Linux desktop and Steam on a jailbroken PS5.** Flash a ready-made image to a USB SSD, boot it, play.
 
@@ -16,7 +16,7 @@
 
 ![KDE "About this System" on the PS5: kernel 7.3.5-pc8fe, KDE Plasma 6.8.3 on Wayland, 16 × AMD Custom Zen 2 (Oberon), 13.7 GiB RAM](images/about-this-system-pc8fe.png)
 
-**This fork is tested on** a PS5 Pro, firmware 11.60, with the loader from this repo's release ([below](#the-loader)). **Upstream's image is tested on** a PS5 launch model Digital Edition (CFI-1016B), firmware 13.60, [soniciso1's ps5-linux-loader](https://github.com/soniciso1/ps5-linux-loader/releases), a 1 TB USB-C SSD, a 1440p 144 Hz monitor and a 4K 60 Hz TV. The image is built on the official [ps5-linux CachyOS image](https://github.com/ps5-linux/ps5-linux-image), see [Credits](#credits).
+**This fork is tested on** a PS5 Fat, firmware 12.40, with the loader from this repo's release ([below](#the-loader)). **Upstream's image is tested on** a PS5 launch model Digital Edition (CFI-1016B), firmware 13.60, [soniciso1's ps5-linux-loader](https://github.com/soniciso1/ps5-linux-loader/releases), a 1 TB USB-C SSD, a 1440p 144 Hz monitor and a 4K 60 Hz TV. The image is built on the official [ps5-linux CachyOS image](https://github.com/ps5-linux/ps5-linux-image), see [Credits](#credits).
 
 > [!IMPORTANT]
 > **Rebooting Linux takes you back to PS5 OS.** To get into Linux again, run the exploit and the loader again.
