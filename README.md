@@ -23,7 +23,7 @@ sed -i 's|MastaG/PS5-CachyOS|matveeffffffff/PS5-CachyOS|g' ~/.local/bin/ps5-upda
 
 ![KDE "About this System" on the PS5: kernel 7.3.5-pc8fe, KDE Plasma 6.8.3 on Wayland, 16 × AMD Custom Zen 2 (Oberon), 13.7 GiB RAM](images/about-this-system-pc8fe.png)
 
-**This fork is tested on** a PS5 Fat, firmware 12.40, with the loader from this repo's release ([below](#the-loader)). **Upstream's image is tested on** a PS5 launch model Digital Edition (CFI-1016B), firmware 13.60, [soniciso1's ps5-linux-loader](https://github.com/soniciso1/ps5-linux-loader/releases), a 1 TB USB-C SSD, a 1440p 144 Hz monitor and a 4K 60 Hz TV. The image is built on the official [ps5-linux CachyOS image](https://github.com/ps5-linux/ps5-linux-image), see [Credits](#credits).
+**This fork is tested on** a PS5 Fat (firmware 12.40, LG C4 OLED + eARC soundbar), building on MastaG's fork (tested on PS5 Pro, firmware 11.60). **Upstream's image is tested on** a PS5 launch model Digital Edition (CFI-1016B), firmware 13.60, [soniciso1's ps5-linux-loader](https://github.com/soniciso1/ps5-linux-loader/releases), a 1 TB USB-C SSD, a 1440p 144 Hz monitor and a 4K 60 Hz TV. The image is built on the official [ps5-linux CachyOS image](https://github.com/ps5-linux/ps5-linux-image), see [Credits](#credits).
 
 > [!IMPORTANT]
 > **Rebooting Linux takes you back to PS5 OS.** To get into Linux again, run the exploit and the loader again.
