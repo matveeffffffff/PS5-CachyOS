@@ -137,6 +137,10 @@ T=$(mktemp -d /var/tmp/ps5-kernel.XXXXXX)
 trap 'rm -rf "$T"' EXIT
 
 echo "Downloading kernel $KVER..."
+if ! curl -fsSLI "$URL/$PKG" >/dev/null 2>&1; then
+        echo "Kernel archive $PKG is not published for $KVER; keeping current kernel and /boot/efi/backup-7.3.8-pc8fe4/."
+        exit 0
+fi
 curl -fL --progress-bar -o "$T/$PKG" "$URL/$PKG"
 curl -fsSL -o "$T/$PKG.sha256" "$URL/$PKG.sha256"
 (cd "$T" && sha256sum -c --quiet "$PKG.sha256") || die "download is corrupt (checksum mismatch). Nothing changed."
