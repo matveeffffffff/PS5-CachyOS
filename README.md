@@ -428,3 +428,8 @@ The scripts, files and docs in this repo are under the [GNU GPL-3.0](LICENSE): y
 - Configs & metadata: `configs/7.3.8-pc8fe4/`
 - Boot binaries (`bzImage`, `initrd.img`, `cmdline.txt`, `SHA256SUMS.txt`): attached to GitHub Release `7.3.8-pc8fe4`
 - Local EFI backup: `/boot/efi/backup-7.3.8-pc8fe4/`
+
+## Active Verified Snapshot (`7.3.8-pc8fe5`)
+- Configs & metadata: `configs/7.3.8-pc8fe5/`
+- Boot binaries (`bzImage`, `initrd.img`): `safe-7.3.8` / EFI backup (attach to GitHub Release `7.3.8-pc8fe5` when publishing)
+- Rollback snapshot: `7.3.8-pc8fe4` (`configs/7.3.8-pc8fe4/`, `/boot/efi/backup-7.3.8-pc8fe4/`)
