@@ -196,9 +196,9 @@ It updates, in order: the **PS5 kernel**, **fixes**, the **Gaming Mode and Steam
 <details>
 <summary>Single steps and what they change</summary>
 
-- **Kernel only:** `curl -fsSL https://raw.githubusercontent.com/MastaG/PS5-CachyOS/main/scripts/update-kernel.sh | sudo sh`. Replaces `/boot/efi/bzImage` + `initrd.img` (old ones kept as `.bak`) and the modules, incl. the Wi-Fi driver. FreeSync and 1080p 144 Hz also need `hdmi.vrr=1 hdmi.extended_tmds=1` in `cmdline.txt`. Booting from USB with root on an M.2 drive works too.
+- **Kernel only:** `curl -fsSL https://raw.githubusercontent.com/matveeffffffff/PS5-CachyOS/main/scripts/update-kernel.sh | sudo sh`. Replaces `/boot/efi/bzImage` + `initrd.img` (old ones kept as `.bak`) and the modules, incl. the Wi-Fi driver. FreeSync and 1080p 144 Hz also need `hdmi.vrr=1 hdmi.extended_tmds=1` in `cmdline.txt`. Booting from USB with root on an M.2 drive works too.
 - **Gaming Mode and Steam extras only:** `curl -fsSL https://raw.githubusercontent.com/MastaG/PS5-CachyOS/main/scripts/update-extras.sh | sudo sh`. Stops Steam from "updating" on every switch between Gaming Mode and the desktop, adds the performance overlay, makes shader pre-caching use all 16 threads, lets you pick the refresh rate in Steam's own display settings, turns on HDR in Gaming Mode (PS5 Fat), adds the **12-bit Colour** icon, fixes Steam's update check ("An error occurred") and turns on IPv6 over Ethernet. Changed files are kept as `.bak-extras`; a launcher you edited yourself is left alone (`--force` replaces it).
-- **Kernel headers** (to build extra drivers with DKMS, e.g. `xone` for the Xbox Wireless Adapter): `curl -fsSL https://raw.githubusercontent.com/MastaG/PS5-CachyOS/main/scripts/update-kernel.sh | sudo sh -s -- --headers`. Puts the build files at `/usr/lib/modules/<kernel>/build` and builds your DKMS drivers. Later kernel updates install new headers by themselves.
+- **Kernel headers** (to build extra drivers with DKMS, e.g. `xone` for the Xbox Wireless Adapter): `curl -fsSL https://raw.githubusercontent.com/matveeffffffff/PS5-CachyOS/main/scripts/update-kernel.sh | sudo sh -s -- --headers`. Puts the build files at `/usr/lib/modules/<kernel>/build` and builds your DKMS drivers. Later kernel updates install new headers by themselves.
 - **Undo** each one: the same line with `| sudo sh -s -- --rollback` at the end.
 </details>
 
@@ -423,3 +423,8 @@ Some routers' DNS stalls on certain lookups, so websites and Steam take 5-10 sec
 ## License
 
 The scripts, files and docs in this repo are under the [GNU GPL-3.0](LICENSE): you may use, change and share them, and changed versions must stay under the GPL-3.0 with the source available. The kernel patches in `patches/` keep the license of the code they change (the Linux kernel's GPL-2.0), and the software in the image keeps its own licenses.
+
+## Pinned Stable Snapshot (`7.3.8-pc8fe4`)
+- Configs & metadata: `configs/7.3.8-pc8fe4/`
+- Boot binaries (`bzImage`, `initrd.img`, `cmdline.txt`, `SHA256SUMS.txt`): attached to GitHub Release `7.3.8-pc8fe4`
+- Local EFI backup: `/boot/efi/backup-7.3.8-pc8fe4/`
