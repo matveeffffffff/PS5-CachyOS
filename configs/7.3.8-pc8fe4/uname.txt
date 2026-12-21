@@ -1,0 +1,1 @@
+Linux matveeff2 7.3.8-pc8fe4 #1 SMP PREEMPT_DYNAMIC Sun Dec 13 21:37:21 -01 2026 x86_64 GNU/Linux

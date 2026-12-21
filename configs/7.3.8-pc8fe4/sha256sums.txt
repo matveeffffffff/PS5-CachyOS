@@ -1,0 +1,2 @@
+cff8e3c396f226b3dafa42bb673188197269936c4fcc6c32a4416a97a87cec1c  /boot/efi/bzImage
+8747efb02c65c04cfca4767b4da864450cefa91af3f95f26a824f6bd95822feb  /boot/efi/initrd.img
